@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack Studio — High-Performance Gym & Macro Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-lime-400 selection:text-zinc-950">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-lime-400 flex items-center justify-center text-zinc-950 font-black text-xl tracking-tighter group-hover:scale-105 transition">
+          FT
+        </div>
+        <span class="text-xl font-black tracking-tight text-white">FITTRACK<span class="text-lime-400">.</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+        <a href="index.html" data-i18n="nav_home" class="text-lime-400">Home</a>
+        <a href="programs.html" data-i18n="nav_programs" class="text-zinc-300 hover:text-white transition">Programs & Pricing</a>
+        <a href="macro-tool.html" data-i18n="nav_tool" class="text-zinc-300 hover:text-white transition">Macro & HIIT Lab</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-4">
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-1 text-xs font-bold">
+          <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1 rounded-md transition bg-lime-400 text-zinc-950">EN</button>
+          <button onclick="setLanguage('ua')" data-lang="ua" class="lang-btn px-2.5 py-1 rounded-md transition text-zinc-400">UA</button>
+        </div>
+        <button onclick="openBookingModal('Free Trial Pass')" data-i18n="nav_book" class="bg-lime-400 hover:bg-lime-300 text-zinc-950 font-extrabold text-sm px-5 py-2.5 rounded-xl transition">
+          Free Trial
+        </button>
+      </div>
+
+      <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 pt-3 pb-6 space-y-4">
+      <div class="flex flex-col space-y-3 text-sm font-bold">
+        <a href="index.html" data-i18n="nav_home" class="text-lime-400">Home</a>
+        <a href="programs.html" data-i18n="nav_programs" class="text-zinc-300">Programs & Pricing</a>
+        <a href="macro-tool.html" data-i18n="nav_tool" class="text-zinc-300">Macro & HIIT Lab</a>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-zinc-800">
+        <div class="flex items-center bg-zinc-950 border border-zinc-800 rounded-lg p-1 text-xs font-bold">
+          <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-3 py-1 rounded-md bg-lime-400 text-zinc-950">EN</button>
+          <button onclick="setLanguage('ua')" data-lang="ua" class="lang-btn px-3 py-1 rounded-md text-zinc-400">UA</button>
+        </div>
+        <button onclick="openBookingModal('Free Trial Pass')" data-i18n="nav_book" class="bg-lime-400 text-zinc-950 font-extrabold text-sm px-4 py-2 rounded-xl">
+          Free Trial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-16 sm:py-24 border-b border-zinc-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-lime-400 text-xs font-extrabold tracking-widest uppercase">
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">NEXT-GEN ATHLETIC PERFORMANCE</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
+          <span data-i18n="hero_title">FORGE YOUR STRONGEST</span>
+          <span data-i18n="hero_accent" class="block text-lime-400">PHYSIQUE</span>
+        </h1>
+
+        <p data-i18n="hero_sub" class="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+          High-intensity functional training, precision nutrition coaching, and biometric tracking in one dark-mode athletic club.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <button onclick="openBookingModal('Free Trial Pass')" data-i18n="hero_cta_primary" class="bg-lime-400 hover:bg-lime-300 text-zinc-950 font-black px-7 py-4 rounded-2xl text-sm sm:text-base transition shadow-lg shadow-lime-400/20">
+            Claim Free Pass
+          </button>
+          <a href="macro-tool.html" data-i18n="hero_cta_secondary" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold px-7 py-4 rounded-2xl text-sm sm:text-base transition">
+            Macro & HIIT Tool
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-zinc-800/80 max-w-lg">
+          <div>
+            <div data-i18n="stat_1_val" class="text-2xl sm:text-3xl font-black text-white">2,400+</div>
+            <div data-i18n="stat_1_lbl" class="text-xs text-zinc-400 mt-1">Active Athletes</div>
+          </div>
+          <div>
+            <div data-i18n="stat_2_val" class="text-2xl sm:text-3xl font-black text-lime-400">18</div>
+            <div data-i18n="stat_2_lbl" class="text-xs text-zinc-400 mt-1">Elite Coaches</div>
+          </div>
+          <div>
+            <div data-i18n="stat_3_val" class="text-2xl sm:text-3xl font-black text-white">98%</div>
+            <div data-i18n="stat_3_lbl" class="text-xs text-zinc-400 mt-1">Goal Completion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Telemetry Dashboard Card (Pure SVG + CSS) -->
+      <div class="lg:col-span-5">
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">LIVE ZONE TELEMETRY</span>
+              <h2 class="text-lg font-extrabold text-white">Peak Output Session</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-lime-400/15 text-lime-400 text-xs font-black">174 BPM</span>
+          </div>
+
+          <svg viewBox="0 0 360 120" class="w-full h-28 mb-6 overflow-visible">
+            <defs>
+              <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a3e635" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,95 L45,88 L85,60 L125,72 L165,25 L205,48 L245,18 L295,38 L360,12 L360,120 L0,120 Z" fill="url(#pulseGrad)"/>
+            <polyline fill="none" stroke="#a3e635" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="0,95 45,88 85,60 125,72 165,25 205,48 245,18 295,38 360,12"/>
+            <circle cx="245" cy="18" r="5" fill="#a3e635"/>
+          </svg>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4">
+              <div class="text-xs text-zinc-400">Active Burn</div>
+              <div class="text-xl font-black text-white mt-1">685 <span class="text-xs text-lime-400">KCAL</span></div>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4">
+              <div class="text-xs text-zinc-400">Macro Target</div>
+              <div class="text-xl font-black text-white mt-1">185g <span class="text-xs text-lime-400">PRO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Interactive Weekly Schedule -->
+  <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span data-i18n="sched_tag" class="text-xs font-extrabold tracking-widest uppercase text-lime-400">LIVE TIMETABLE</span>
+        <h2 data-i18n="sched_title" class="text-3xl sm:text-4xl font-black text-white mt-2">WEEKLY TRAINING SCHEDULE</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterSchedule('all')" data-filter="all" data-i18n="filter_all" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-lime-400 text-zinc-950 transition">All Classes</button>
+        <button onclick="filterSchedule('hiit')" data-filter="hiit" data-i18n="filter_hiit" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-zinc-900 text-zinc-300 hover:text-white transition">HIIT Burn</button>
+        <button onclick="filterSchedule('strength')" data-filter="strength" data-i18n="filter_strength" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-zinc-900 text-zinc-300 hover:text-white transition">Power & Lift</button>
+        <button onclick="filterSchedule('mobility')" data-filter="mobility" data-i18n="filter_mobility" class="sched-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-zinc-900 text-zinc-300 hover:text-white transition">Mobility & Yoga</button>
+      </div>
+    </div>
+
+    <div id="schedule-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Feature Banner to Interactive Tool -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="bg-gradient-to-r from-zinc-900 via-zinc-900 to-lime-950/40 border border-zinc-800 rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div class="space-y-3 max-w-2xl">
+        <span data-i18n="tool_tag" class="text-xs font-extrabold tracking-widest uppercase text-lime-400">INTERACTIVE FITNESS LAB</span>
+        <h3 data-i18n="tool_title" class="text-2xl sm:text-3xl font-black text-white">MACRO CALCULATOR & HIIT TIMER</h3>
+        <p data-i18n="tool_sub" class="text-zinc-400 text-sm sm:text-base">
+          Calculate your exact daily caloric & macronutrient targets, water intake, and run your interval sets with audio cues.
+        </p>
+      </div>
+      <a href="macro-tool.html" data-i18n="hero_cta_secondary" class="shrink-0 bg-lime-400 hover:bg-lime-300 text-zinc-950 font-black px-7 py-4 rounded-2xl text-sm transition">
+        Macro & HIIT Tool
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-900 bg-zinc-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-lime-400 text-zinc-950 font-black text-xs flex items-center justify-center">FT</span>
+        <span data-i18n="footer_copy" class="text-xs text-zinc-400">© 2026 FitTrack Studio. Built for high-performance gyms & coaches.</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-bold text-zinc-400">
+        <a href="index.html" data-i18n="nav_home" class="hover:text-lime-400 transition">Home</a>
+        <a href="programs.html" data-i18n="nav_programs" class="hover:text-lime-400 transition">Programs & Pricing</a>
+        <a href="macro-tool.html" data-i18n="nav_tool" class="hover:text-lime-400 transition">Macro & HIIT Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trial Booking Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Close" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-xl font-bold">&times;</button>
+      <h3 data-i18n="modal_title" class="text-2xl font-black text-white">BOOK FREE TRIAL SESSION</h3>
+      <p data-i18n="modal_sub" class="text-xs text-zinc-400 mt-1 mb-6">Lock in your complimentary 1-day pass and body composition scan.</p>
+
+      <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+        <div>
+          <label data-i18n="lbl_name" class="block text-xs font-bold text-zinc-300 mb-1.5">Your Name</label>
+          <input id="book-name" type="text" required placeholder="Alex Johnson" class="w-full bg-zinc-900 border border-zinc-800 focus:border-lime-400 outline-none rounded-xl px-4 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label data-i18n="lbl_phone" class="block text-xs font-bold text-zinc-300 mb-1.5">Phone or Telegram</label>
+          <input id="book-contact" type="text" required placeholder="+1 (555) 234-5678 / @alexfit" class="w-full bg-zinc-900 border border-zinc-800 focus:border-lime-400 outline-none rounded-xl px-4 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label data-i18n="lbl_coach" class="block text-xs font-bold text-zinc-300 mb-1.5">Preferred Focus</label>
+          <select id="book-focus" class="w-full bg-zinc-900 border border-zinc-800 focus:border-lime-400 outline-none rounded-xl px-4 py-2.5 text-sm text-white">
+            <option value="Free Trial Pass">Free Trial Pass</option>
+            <option value="MetCon Inferno 45">MetCon Inferno 45</option>
+            <option value="Heavy Barbell & Deadlifts">Heavy Barbell & Deadlifts</option>
+            <option value="Pro Athlete">Pro Athlete Membership</option>
+            <option value="1-on-1 Elite">1-on-1 Elite Coaching</option>
+          </select>
+        </div>
+        <button type="submit" data-i18n="btn_confirm" class="w-full bg-lime-400 hover:bg-lime-300 text-zinc-950 font-black py-3 rounded-xl text-sm transition">
+          Confirm Booking
+        </button>
+      </form>
+
+      <div id="booking-success" data-i18n="booking_saved" class="hidden mt-4 text-xs font-bold text-lime-400 bg-lime-400/10 border border-lime-400/30 rounded-xl px-3.5 py-2.5">
+        Spot reserved! Check your saved passes below.
+      </div>
+      <div id="saved-bookings-list" class="mt-3 space-y-2"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
